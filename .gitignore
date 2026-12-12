@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# IDE / OS
+.idea/
+.DS_Store
+
+# Assignment text and source data (not redistributed)
+/task/
+/task2_regression/data/*
+!/task2_regression/data/.gitkeep
