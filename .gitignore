@@ -13,3 +13,6 @@ __pycache__/
 /task/
 /task2_regression/data/*
 !/task2_regression/data/.gitkeep
+
+# MNIST, downloaded by task3_mnist/train_models.py
+/task3_mnist/data/
