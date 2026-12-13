@@ -10,9 +10,9 @@ Only two features matter, and the target is an exact function of them.
 target = x6² + x7
 ```
 
-Correlation shows nothing here, the best feature has only about 0.01. I found `6` with mutual
-information and a scatter plot, and `7` in the residuals after subtracting `x6²`. All the steps and
-plots are in [eda.ipynb](eda.ipynb).
+Correlation does not help here, the highest value is only about 0.01. I found `6` with mutual
+information and a scatter plot. Then I subtracted `x6²` from the target and found `7` in the residuals.
+All the steps and plots are in [eda.ipynb](eda.ipynb).
 
 | Model | CV RMSE |
 | --- | --- |
@@ -23,8 +23,8 @@ plots are in [eda.ipynb](eda.ipynb).
 | Gradient boosting, `x6` and `x7` | 0.0098 |
 | **Linear regression, `x6`, `x6²` and `x7` (final)** | **5e-13** |
 
-On the hold-out set the final model gets 4e-14 and the baseline gets 29.0. Values this small are
-float rounding errors, so they can differ a bit on another machine.
+On the hold-out set the final model gets 4e-14 and the baseline gets 29.0. Errors this
+small are just float rounding, so the numbers can differ a bit on another machine.
 
 ## Validation
 
@@ -48,14 +48,14 @@ scaling makes no practical difference for these models.
 ## How to run
 
 Install the dependencies from the [main README](../README.md#setup) and run everything from the
-repository root. The data is not in the repository, so copy the files here first.
+repository root. The data is not in the repository, so first copy the files to these paths.
 
 ```
 task2_regression/data/train.csv
 task2_regression/data/hidden_test.csv
 ```
 
-Train the model and get the predictions.
+Train the model and make predictions.
 
 ```bash
 python task2_regression/train.py      # prints the metrics and saves model.joblib
@@ -68,17 +68,19 @@ see how to change the paths.
 `predictions.csv` has one `target` column with 10,000 rows in the same order as `hidden_test.csv`. The
 task does not specify the format, so I used the column name from `train.csv`.
 
-Re-run the notebook.
+The notebook already has its outputs. If you want to run it again, use this command.
 
 ```bash
 jupyter nbconvert --to notebook --execute --inplace task2_regression/eda.ipynb
 ```
 
-Run the tests. They use generated data and work without the CSV files.
+## Tests
 
 ```bash
 pytest task2_regression
 ```
+
+The tests use generated data, so you do not need the CSV files.
 
 ## Files
 

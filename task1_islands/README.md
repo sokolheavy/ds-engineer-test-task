@@ -1,21 +1,27 @@
 # Task 1. Counting islands
 
-Counts the islands on an `M x N` map where `1` is land and `0` is ocean.
+The script counts islands on an `M x N` map, where `1` is land and `0` is ocean.
 
-An island is a group of land cells connected horizontally or vertically. Cells that touch only at
-a corner are separate islands: this follows from the second example in the task, where three cells
-on a diagonal give the answer 3.
+Land cells belong to the same island if they touch horizontally or vertically. Diagonal cells do not
+count as connected. The second example in the task shows this, because three cells on a diagonal give
+the answer 3.
 
-## Usage
+## How to run
 
-Run from the repository root. The solution itself uses only the standard library.
+Run everything from the repository root. This task uses only the standard library, so you only need
+`pytest` for the tests.
 
 ```bash
-python task1_islands/islands.py task1_islands/examples/example_1.txt    # from a file
-python task1_islands/islands.py < task1_islands/examples/example_1.txt  # from standard input
+python task1_islands/islands.py task1_islands/examples/example_1.txt
 ```
 
-Input is the map size `M N` followed by the matrix:
+You can also pass the map through stdin.
+
+```bash
+python task1_islands/islands.py < task1_islands/examples/example_1.txt
+```
+
+The first line of the input is the map size `M N`, and the next lines are the map.
 
 ```
 3 3
@@ -24,16 +30,15 @@ Input is the map size `M N` followed by the matrix:
 0 1 1
 ```
 
-Output:
+The output is the number of islands.
 
 ```
 2
 ```
 
-Invalid input gives a message and exit code 1, for example
-`Error: row 2 has wrong length: expected 3, got 2`.
+If the input is invalid, the script prints what is wrong and exits with code 1.
 
-From Python (inside this folder):
+You can also call the function from Python, inside the `task1_islands` folder.
 
 ```python
 from islands import count_islands
@@ -41,26 +46,21 @@ from islands import count_islands
 count_islands([[0, 1, 0], [0, 0, 0], [0, 1, 1]])  # 2
 ```
 
-## Approach
+## Solution
 
-1. Scan the map cell by cell.
-2. A land cell means a new island: add 1 to the counter.
-3. Turn the whole island into ocean with breadth-first search (BFS), so it is not counted again.
-4. Continue the scan.
+I go through the map cell by cell. When I find land, I add 1 to the counter and run BFS from this cell.
+BFS turns the whole island into ocean, so I do not count it again.
 
-**Time: O(M·N).** Each cell is scanned once and enters the queue at most once. This cannot be
-improved asymptotically, because every cell has to be read.
+Time is O(M·N), because the main loop checks each cell once and each cell gets into the queue at most
+once. Any solution has to read the whole map, so it cannot be faster than that. Memory is also O(M·N)
+for the copy of the map and the queue.
 
-**Memory: O(M·N)** for the copy of the map and, in the worst case, the queue.
+I use a queue and not recursion, because recursive DFS hits the Python recursion limit on large
+islands. DFS with a stack would work too, but it needs more memory. On a 300 x 300 map full of land the
+stack grows to 44,851 cells, and the BFS queue has at most 300.
 
-Design choices:
-
-- **Queue instead of recursion.** A recursive search fails with `RecursionError` on large islands.
-- **BFS instead of an iterative DFS.** The running time is the same, but on a solid 300 x 300
-  island the BFS queue held at most 300 cells, while a DFS stack grew to 44,851.
-- **The caller's map is copied.** Counting should not change the input as a side effect.
-
-A solid 1000 x 1000 island takes about 0.35 s (Python 3.12, Apple silicon).
+The function works on a copy, so the input map does not change. A 1000 x 1000 map full of land takes
+about 0.35 s on my laptop.
 
 ## Tests
 
@@ -68,13 +68,12 @@ A solid 1000 x 1000 island takes about 0.35 s (Python 3.12, Apple silicon).
 pytest task1_islands
 ```
 
-The tests cover the three examples from the task, edge cases (empty map, single row or column,
-an island inside a lake, a large island), invalid input, and the command line. The result is also
-compared with an independent union-find implementation on 300 random maps.
+The tests cover the examples from the task, edge cases, invalid input and the command line. I also
+compare the result with a union-find solution on 300 random maps.
 
 ## Files
 
-| File | Contents |
+| File | Description |
 | --- | --- |
 | `islands.py` | Algorithm, input parsing and command line |
 | `test_islands.py` | Tests |
