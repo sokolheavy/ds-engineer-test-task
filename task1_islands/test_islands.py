@@ -76,7 +76,14 @@ def test_random_maps_match_union_find():
 
 
 def count_with_union_find(grid):
-    """Count islands by merging neighbouring land cells into groups."""
+    """Count islands by merging neighbouring land cells into groups.
+
+    Args:
+        grid: Rows of the map.
+
+    Returns:
+        The number of islands.
+    """
     parent = {
         (row, col): (row, col)
         for row, values in enumerate(grid)
@@ -85,6 +92,7 @@ def count_with_union_find(grid):
     }
 
     def find_root(cell):
+        """Return the cell that represents the group of the given cell."""
         while parent[cell] != cell:
             cell = parent[cell]
         return cell
