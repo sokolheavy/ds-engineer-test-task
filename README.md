@@ -44,9 +44,6 @@ python task1_islands/islands.py task1_islands/examples/example_1.txt
 The analysis and conclusions are in [eda.ipynb](task2_regression/eda.ipynb), and the predictions for
 the test file are in [predictions.csv](task2_regression/predictions.csv).
 
-The data is not in the repository. Copy `train.csv` and `hidden_test.csv` to `task2_regression/data/`
-before running the scripts.
-
 ```bash
 python task2_regression/train.py      # prints the metrics and saves the model
 python task2_regression/predict.py    # saves predictions.csv
@@ -63,7 +60,7 @@ python task3_mnist/predict_digit.py task3_mnist/examples/7.png --algorithm cnn
 
 ## Tests
 
-Run the tests for all three tasks. The CSV files and MNIST are not required.
+Run the tests for all three tasks. MNIST is not required.
 
 ```bash
 python -m pytest

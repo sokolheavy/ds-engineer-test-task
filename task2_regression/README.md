@@ -48,12 +48,7 @@ scaling makes no practical difference for these models.
 ## How to run
 
 Install the dependencies from the [main README](../README.md#setup) and run everything from the
-repository root. The data is not in the repository, so first copy the files to these paths.
-
-```
-task2_regression/data/train.csv
-task2_regression/data/hidden_test.csv
-```
+repository root. The data is already in `task2_regression/data`.
 
 Train the model and make predictions.
 
@@ -80,12 +75,13 @@ python -m nbconvert --to notebook --execute --inplace task2_regression/eda.ipynb
 python -m pytest task2_regression
 ```
 
-The tests use generated data, so you do not need the CSV files.
+The tests use small generated data, so they run fast.
 
 ## Files
 
 | File | Description |
 | --- | --- |
+| `data/` | `train.csv` and `hidden_test.csv` |
 | `eda.ipynb` | EDA, model comparison and conclusions |
 | `regression.py` | Data loading and model definition |
 | `train.py` | Validation and training |

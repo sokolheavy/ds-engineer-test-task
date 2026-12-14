@@ -9,10 +9,8 @@ __pycache__/
 .idea/
 .DS_Store
 
-# Assignment text and source data (not redistributed)
+# Assignment text
 /task/
-/task2_regression/data/*
-!/task2_regression/data/.gitkeep
 
 # MNIST, downloaded by task3_mnist/train_models.py
 /task3_mnist/data/
