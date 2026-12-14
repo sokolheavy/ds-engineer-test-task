@@ -10,20 +10,21 @@ Solutions to three tasks. Each folder has its own README with details.
 
 ## Setup
 
-Requires Python 3.12 or newer.
+Requires [uv](https://docs.astral.sh/uv/getting-started/installation/). It downloads Python 3.12 if it is
+not installed.
 
 ```bash
 git clone https://github.com/sokolheavy/ds-engineer-test-task.git
 cd ds-engineer-test-task
-python3 -m venv .venv            # or python3.12, if python3 is older
+uv venv --python 3.12
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+uv pip install -r requirements.txt
 ```
 
-On Linux, install the CPU version of PyTorch before `requirements.txt` to avoid the large GPU download.
+On Linux, use this install command instead to avoid the large GPU version of PyTorch.
 
 ```bash
-pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+uv pip install -r requirements.txt --torch-backend cpu
 ```
 
 ## How to run
