@@ -5,7 +5,7 @@ Solutions to three tasks. Each folder has its own README with details.
 | Task | Solution | Result |
 | --- | --- | --- |
 | [1. Counting islands](task1_islands/) | Breadth-first search (BFS) | O(M·N) time and memory |
-| [2. Regression on tabular data](task2_regression/) | EDA and linear regression with one engineered feature | Hold-out RMSE 4e-14, baseline 29.0 |
+| [2. Regression on tabular data](task2_regression/) | EDA, tuned XGBoost, LightGBM and CatBoost, and linear regression with one engineered feature (final) | Hold-out RMSE 4e-14, baseline 29.0 |
 | [3. MNIST classifier (OOP)](task3_mnist/) | One interface for a CNN, a Random Forest and a random model | Test accuracy 98.4% (CNN) and 96.1% (Random Forest) |
 
 ## Setup
@@ -25,6 +25,12 @@ On Linux, use this install command instead to avoid the large GPU version of PyT
 
 ```bash
 uv pip install -r requirements.txt --torch-backend cpu
+```
+
+On macOS, XGBoost and LightGBM need OpenMP. This is only necessary for running the notebook.
+
+```bash
+brew install libomp
 ```
 
 ## How to run

@@ -18,13 +18,33 @@ All the steps and plots are in [eda.ipynb](eda.ipynb).
 | --- | --- |
 | Mean of the target (baseline) | 28.9 |
 | Linear regression, all 53 features | 28.9 |
-| Gradient boosting, `x6` only | 0.289 |
-| Gradient boosting, all 53 features | 0.017 |
-| Gradient boosting, `x6` and `x7` | 0.0098 |
+| Gradient boosting (scikit-learn), `x6` only | 0.289 |
+| Gradient boosting (scikit-learn), all 53 features | 0.017 |
+| Gradient boosting (scikit-learn), `x6` and `x7` | 0.0098 |
+| XGBoost, `x6` and `x7`, tuned | 0.0051 |
+| LightGBM, `x6` and `x7`, tuned | 0.0044 |
+| CatBoost, `x6` and `x7`, tuned | 0.0014 |
 | **Linear regression, `x6`, `x6²` and `x7` (final)** | **5e-13** |
 
 On the hold-out set the final model gets 4e-14 and the baseline gets 29.0. Errors this
 small are just float rounding, so the numbers can differ a bit on another machine.
+
+## Model comparison
+
+I tuned XGBoost, LightGBM and CatBoost with Optuna, 25 trials for each model on the same 5 folds. On the
+hold-out set they get 0.0043, 0.0038 and 0.0013.
+
+| Model | Advantages | Limitations |
+| --- | --- | --- |
+| XGBoost | Fastest training of the three | Highest RMSE after tuning |
+| LightGBM | Best result before tuning | Can overfit small data |
+| CatBoost | Lowest RMSE of the three after tuning | Very sensitive to the settings |
+| Linear regression with `x6²` | Exact, fast, easy to explain | Needs the right feature from the EDA |
+
+Trees predict a constant in each leaf, so boosting draws steps around a smooth function and always keeps
+a small error. It also cannot extrapolate. For `x6 = 12` all three models predict 99.5, while the formula
+gives 144.5. This is why the final model is linear regression. The notebook has the plots and the residual
+analysis.
 
 ## Validation
 
@@ -63,7 +83,8 @@ see how to change the paths.
 `predictions.csv` has one `target` column with 10,000 rows in the same order as `hidden_test.csv`. The
 task does not specify the format, so I used the column name from `train.csv`.
 
-The notebook already has its outputs. If you want to run it again, use this command.
+The notebook already has its outputs. If you want to run it again, use this command. It takes about
+20 minutes because of the tuning. On macOS, XGBoost and LightGBM also need `brew install libomp`.
 
 ```bash
 python -m nbconvert --to notebook --execute --inplace task2_regression/eda.ipynb
