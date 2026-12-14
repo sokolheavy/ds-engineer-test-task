@@ -75,7 +75,7 @@ python task3_mnist/train_models.py
 ## Tests
 
 ```bash
-pytest task3_mnist
+python -m pytest task3_mnist
 ```
 
 You do not need MNIST for the tests. They use ten images from the MNIST test set, which are in

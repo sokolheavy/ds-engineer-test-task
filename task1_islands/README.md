@@ -65,7 +65,7 @@ about 0.35 s on my laptop.
 ## Tests
 
 ```bash
-pytest task1_islands
+python -m pytest task1_islands
 ```
 
 The tests cover the examples from the task, edge cases, invalid input and the command line. I also

@@ -71,13 +71,13 @@ task does not specify the format, so I used the column name from `train.csv`.
 The notebook already has its outputs. If you want to run it again, use this command.
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace task2_regression/eda.ipynb
+python -m nbconvert --to notebook --execute --inplace task2_regression/eda.ipynb
 ```
 
 ## Tests
 
 ```bash
-pytest task2_regression
+python -m pytest task2_regression
 ```
 
 The tests use generated data, so you do not need the CSV files.

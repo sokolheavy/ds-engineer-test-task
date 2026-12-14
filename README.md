@@ -66,5 +66,5 @@ python task3_mnist/predict_digit.py task3_mnist/examples/7.png --algorithm cnn
 Run the tests for all three tasks. The CSV files and MNIST are not required.
 
 ```bash
-pytest
+python -m pytest
 ```
